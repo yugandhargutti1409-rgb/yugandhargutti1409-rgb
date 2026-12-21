@@ -1,105 +1,62 @@
-## Hi, I'm Yugandhar Naga Venkat Sai Gutti
+## Yugandhar Naga Venkat Sai Gutti
 
-M.Sc. student in Industrial Artificial Intelligence at Hochschule Albstadt-Sigmaringen, based in Germany. I build and evaluate practical AI and software systems in Python, from computer vision and sensor data to REST APIs, automated tests and benchmarks.
+M.Sc. student in Industrial Artificial Intelligence at Hochschule Albstadt-Sigmaringen, based in Germany. I build and evaluate AI and software systems in Python, from computer vision and sensor data to performance analysis, with tests, benchmarks and honest reporting of what the results do and do not show.
 
-### About me
-
-- I studied Computer Science and Engineering (B.E.) and completed internships in AI engineering, computer vision and data science.
-- In my own projects I care about evaluation that holds up: protocols fixed before testing, held-out data, failure analysis, and saying so when a result is inconclusive.
-- I like measuring how software behaves (latency, throughput, memory) and finding out why it fails.
-
----
-
-### Featured projects
-
-#### [FrameScope: AI Gaming Performance Analyzer](https://github.com/yugandhargutti1409-rgb/framescope-gaming-performance-analyzer)
-
-Frame-time analysis for PC game benchmarks: is a new build slower, does it stutter more, and is there enough data to say?
-
-- **Problem:** average FPS hides the hitches players notice, and a single pair of runs cannot separate a regression from run-to-run noise.
-- **What I built:**
-  - a Python package that imports PresentMon and CapFrameX CSVs, computes FPS, 1% lows, frame-time percentiles and stutter events, and compares runs (fixed thresholds for one run per side, Welch confidence intervals for repeated runs, Inconclusive when data is too thin);
-  - stutter detection with a fixed threshold, a rolling median + MAD statistic and a scikit-learn Isolation Forest;
-  - a Streamlit and Plotly dashboard, a CLI that can fail a CI job on a regression, and HTML, JSON and CSV reports.
-- **Evaluation:** detectors frozen, then run once on 120 held-out synthetic sessions with new seeds and harder scenarios. F1: rolling MAD 0.932, local-median rule 0.741, Isolation Forest 0.694, fixed threshold 0.443. 18 real PresentMon test captures (test programs, not games) were checked for file compatibility only; no real-game accuracy is claimed.
-- **Testing:** pytest: 125 passed, 93% line coverage, including headless dashboard tests; Ruff, pip-audit and a Docker health check in GitHub Actions.
-- **Stack:** Python, pandas, NumPy, SciPy, scikit-learn, Plotly, Streamlit, pytest, Docker, GitHub Actions
-- **Demo:** [framescope-gaming.streamlit.app](https://framescope-gaming.streamlit.app) (synthetic sample data)
-
-#### [Industrial Visual Inspection](https://github.com/yugandhargutti1409-rgb/industrial-visual-inspection)
-
-Anomaly detection for factory inspection images when the lighting changes.
-
-- **Problem:** inspection models trained under nominal lighting start rejecting healthy parts when exposure or colour drifts.
-- **What I built:**
-  - a PatchCore-style detector (PyTorch, OpenCV) with four lighting-compensation variants and image-quality gates that return ACCEPT, REJECT, REVIEW or RECAPTURE;
-  - a FastAPI service with Pydantic validation and a SQLite history, and a React and TypeScript console;
-  - an ONNX Runtime backend with a parity check against PyTorch.
-- **Evaluation:** protocol frozen before one run on the MVTec AD screw test split (160 images) under 28 synthetic lighting conditions. Healthy false rejections went down, but defect safety was not shown to be preserved, so the result is inconclusive.
-- **Testing and performance:**
-  - pytest: 230 passed, 3 skipped, with tests and frontend build in GitHub Actions;
-  - CPU benchmark with 48 measured runs per variant after 5 warm-ups (p50/p95 latency, throughput, memory);
-  - scripted reports and failure analysis.
-- **Stack:** Python, PyTorch, OpenCV, FastAPI, Pydantic, SQLite, React, TypeScript, ONNX Runtime, pytest, GitHub Actions, Docker
-- **Demo:** [industrial-visual-inspection.vercel.app](https://industrial-visual-inspection.vercel.app) (access code on request)
-
-#### [MotorLab: Multisensor Motor Fault Diagnosis](https://github.com/yugandhargutti1409-rgb/multisensor-motor-fault-diagnosis)
-
-Bearing fault diagnosis from vibration and motor-current signals that keeps working when a sensor fails.
-
-- **Problem:** real sensors get noisy, clip or drop out, and a diagnosis model should notice that instead of guessing.
-- **What I built:**
-  - PyTorch 1D CNNs per sensor and a fusion model trained with masked sensor inputs;
-  - sensor-quality checks and routing to fallback models, with a request for manual inspection when no reliable prediction is possible.
-- **Evaluation:**
-  - Paderborn bearing dataset, 27 bearings, bearing-grouped folds so test bearings are never seen in training, 3 seeds;
-  - 29 simulated disturbance scenarios (noise, dropouts, clipping, missing sensors);
-  - the README reports where the approach helped and where it did not.
-- **Testing:** pytest: 85 passed, 8 skipped, run in GitHub Actions. One CLI runs the whole pipeline, and reports are generated by script.
-- **Stack:** Python, PyTorch, scikit-learn, NumPy, SciPy, pandas, Matplotlib, ONNX Runtime, pytest
-- **Demo:** [motorlab-diagnosis.vercel.app](https://motorlab-diagnosis.vercel.app)
-
-#### More projects
-
-| Project | Summary |
-|---|---|
-| [COVID-19 detection from CT and chest images](https://github.com/yugandhargutti1409-rgb/Covid_19_detector) | Code for a co-authored IEEE conference paper (ICVADV 2026). Four transfer-learning CNNs (VGG, ResNet, InceptionV3, Xception) averaged in a Flask app. Research code, not clinically validated. |
-| [Sudoku solver](https://github.com/yugandhargutti1409-rgb/Sudoku_Solver) | Recursive backtracking in plain JavaScript. [Live demo](https://yugandhargutti1409-rgb.github.io/Sudoku_Solver/) |
-
----
-
-### Technical skills
-
-| Area | Tools and methods |
-|---|---|
-| Programming | Python, TypeScript, JavaScript, SQL, Java |
-| AI and machine learning | PyTorch, TensorFlow, Keras, scikit-learn, CNNs, transfer learning |
-| Computer vision | OpenCV, YOLO, anomaly detection, image preprocessing and augmentation |
-| Generative AI and RAG | RAG, agent workflows, prompt testing, evaluating LLM output, OCR |
-| Software engineering | FastAPI, REST APIs, Pydantic, React, Django, Git, Linux, Docker |
-| Data processing and visualisation | Pandas, NumPy, SciPy, Matplotlib, Plotly, Streamlit, SQLite, MySQL |
-| Testing and performance | pytest, GitHub Actions, CPU benchmarking, frame-time analysis, ONNX Runtime, failure analysis |
-
-### Experience
-
-| Role | Organization | Period | Focus |
-|---|---|---|---|
-| AI Engineer Intern | Smartimpact Technologies | 12/2025 to 05/2026 | Worked with Python on API integrations, RAG, OCR and agent workflows; evaluated generated answers with test cases and reference answers |
-| Computer Vision Intern | SPM IT Solutions | 03/2025 to 08/2025 | Image preprocessing with OpenCV; trained and evaluated CNN classifiers and YOLO detectors with TensorFlow and PyTorch |
-| Data Science Intern | Promisive Technologies | 01/2024 to 06/2024 | Data cleaning, quality checks and analysis with Pandas, NumPy, SQL and Matplotlib |
-
-### Education
-
-- **M.Sc. Industrial Artificial Intelligence**, Hochschule Albstadt-Sigmaringen, since 09/2026
-- **B.E. Computer Science and Engineering**, Sathyabama Institute of Science and Technology, 2022 to 2026
-- Co-author: *Detection of COVID-19 and Prediction of Post-Recovery Health Issues Using CT Scans*, ICVADV 2026, IEEE. [DOI](https://doi.org/10.1109/ICVADV67766.2026.11470560)
-
-### Current technical interests
-
-Performance analysis and regression testing of AI systems, reliable evaluation of LLM and RAG output, agentic workflow automation, and industrial AI for inspection and condition monitoring.
-
-### Contact
+Open to internship and working student positions in AI and software engineering.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Yugandhar%20Gutti-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yugandhar-naga-venkat-sai-gutti-790bb6381/)
 
-Open to internships and working student positions in AI and software engineering.
+### Featured projects
+
+**[FrameScope: Gaming Performance Analyzer](https://github.com/yugandhargutti1409-rgb/framescope-gaming-performance-analyzer)** · [Live demo](https://framescope-gaming.streamlit.app)
+
+Average FPS hides the hitches players notice. FrameScope imports PresentMon frame-time CSVs, computes FPS, 1% lows and stutter events, compares runs with confidence intervals, and detects stutter with statistical and machine-learning methods.
+
+- **Result:** with settings frozen beforehand, on 120 held-out *synthetic* sessions, a rolling median/MAD detector reached F1 0.932 against 0.694 for an Isolation Forest. It still misses about half of very subtle hitches, and no real game recordings were evaluated. CapFrameX import is provisional until checked against real exports.
+- **Stack:** Python, pandas, SciPy, scikit-learn, Plotly, Streamlit, pytest, Docker, GitHub Actions
+
+**[Industrial Visual Inspection](https://github.com/yugandhargutti1409-rgb/industrial-visual-inspection)** · [Live demo](https://industrial-visual-inspection.vercel.app)
+
+Inspection models trained under nominal lighting start rejecting healthy parts when lighting drifts. I built a PatchCore-style anomaly detector with lighting compensation and image-quality gates, served through FastAPI with a React console and an ONNX Runtime backend.
+
+- **Result:** on held-out lighting conditions (MVTec AD screw test split), adaptive compensation cut healthy false rejections by 15 to 33 percentage points, but defect recall also fell, so the research question remains **inconclusive**. This is a research prototype, not a production system.
+- **Stack:** Python, PyTorch, OpenCV, FastAPI, Pydantic, SQLite, React, TypeScript, ONNX Runtime, pytest
+
+**[MotorLab: Multisensor Motor Fault Diagnosis](https://github.com/yugandhargutti1409-rgb/multisensor-motor-fault-diagnosis)** · [Live demo](https://motorlab-diagnosis.vercel.app)
+
+Real sensors get noisy, clip or drop out. MotorLab diagnoses bearing faults from vibration and motor-current signals, checks sensor quality, and routes to single-sensor fallback models or a manual-inspection request when a sensor fails.
+
+- **Result:** on bearings never seen in training (Paderborn dataset), sensor-masked fusion beat standard fusion with the same architecture: macro-F1 0.645 vs 0.585 with the current sensor missing. The gain is small relative to bearing-to-bearing variation, and the abstention policy was not shown to be better than chance.
+- **Stack:** Python, PyTorch, scikit-learn, NumPy, SciPy, pandas, ONNX Runtime, pytest
+
+**More:** [COVID-19 detection from CT images](https://github.com/yugandhargutti1409-rgb/Covid_19_detector) (code for the IEEE paper below; research code, not clinically validated) · [Sudoku solver](https://github.com/yugandhargutti1409-rgb/Sudoku_Solver) (JavaScript)
+
+### Technical skills
+
+| Area | Tools |
+|---|---|
+| Languages | Python, SQL, TypeScript, JavaScript, Java |
+| Machine learning | PyTorch, TensorFlow, Keras, scikit-learn, CNNs, transfer learning, anomaly detection |
+| Computer vision | OpenCV, YOLO, image preprocessing |
+| Generative AI | RAG, agent workflows, LLM output evaluation, OCR |
+| Data and visualisation | pandas, NumPy, SciPy, Matplotlib, Plotly, Streamlit, SQLite, MySQL |
+| Software engineering | FastAPI, Pydantic, React, Django, Docker, Git, Linux |
+| Testing and performance | pytest, GitHub Actions, ONNX Runtime, CPU benchmarking, frame-time analysis |
+
+### Experience
+
+| Role | Organisation | Period | Focus |
+|---|---|---|---|
+| AI Engineer Intern | Smartimpact Technologies | 12/2025 to 05/2026 | API integrations, RAG, OCR, agent workflows, answer evaluation |
+| Computer Vision Intern | SPM IT Solutions | 03/2025 to 08/2025 | OpenCV preprocessing, CNN and YOLO training and evaluation |
+| Data Science Intern | Promisive Technologies | 01/2024 to 06/2024 | Data cleaning, quality checks and analysis with pandas and SQL |
+
+### Education and publication
+
+- **M.Sc. Industrial Artificial Intelligence**, Hochschule Albstadt-Sigmaringen, since 09/2026
+- **B.E. Computer Science and Engineering**, Sathyabama Institute of Science and Technology, 2022 to 2026
+- **IEEE publication (co-author):** *Detection of COVID-19 and Prediction of Post-Recovery Health Issues Using CT Scans*, ICVADV 2026. [doi.org/10.1109/ICVADV67766.2026.11470560](https://doi.org/10.1109/ICVADV67766.2026.11470560)
+
+### Contact
+
+[LinkedIn](https://www.linkedin.com/in/yugandhar-naga-venkat-sai-gutti-790bb6381/) · Germany
