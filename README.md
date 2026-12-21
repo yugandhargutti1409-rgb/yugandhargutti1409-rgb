@@ -12,6 +12,20 @@ M.Sc. student in Industrial Artificial Intelligence at Hochschule Albstadt-Sigma
 
 ### Featured projects
 
+#### [FrameScope: AI Gaming Performance Analyzer](https://github.com/yugandhargutti1409-rgb/framescope-gaming-performance-analyzer)
+
+Frame-time analysis for PC game benchmarks: is a new build slower, does it stutter more, and is there enough data to say?
+
+- **Problem:** average FPS hides the hitches players notice, and a single pair of runs cannot separate a regression from run-to-run noise.
+- **What I built:**
+  - a Python package that imports PresentMon and CapFrameX CSVs, computes FPS, 1% lows, frame-time percentiles and stutter events, and compares runs (fixed thresholds for one run per side, Welch confidence intervals for repeated runs, Inconclusive when data is too thin);
+  - stutter detection with a fixed threshold, a rolling median + MAD statistic and a scikit-learn Isolation Forest;
+  - a Streamlit and Plotly dashboard, a CLI that can fail a CI job on a regression, and HTML, JSON and CSV reports.
+- **Evaluation:** detectors frozen, then run once on 120 held-out synthetic sessions with new seeds and harder scenarios. F1: rolling MAD 0.932, local-median rule 0.741, Isolation Forest 0.694, fixed threshold 0.443. 18 real PresentMon test captures (test programs, not games) were checked for file compatibility only; no real-game accuracy is claimed.
+- **Testing:** pytest: 125 passed, 93% line coverage, including headless dashboard tests; Ruff, pip-audit and a Docker health check in GitHub Actions.
+- **Stack:** Python, pandas, NumPy, SciPy, scikit-learn, Plotly, Streamlit, pytest, Docker, GitHub Actions
+- **Demo:** [framescope-gaming.streamlit.app](https://framescope-gaming.streamlit.app) (synthetic sample data)
+
 #### [Industrial Visual Inspection](https://github.com/yugandhargutti1409-rgb/industrial-visual-inspection)
 
 Anomaly detection for factory inspection images when the lighting changes.
@@ -63,8 +77,8 @@ Bearing fault diagnosis from vibration and motor-current signals that keeps work
 | Computer vision | OpenCV, YOLO, anomaly detection, image preprocessing and augmentation |
 | Generative AI and RAG | RAG, agent workflows, prompt testing, evaluating LLM output, OCR |
 | Software engineering | FastAPI, REST APIs, Pydantic, React, Django, Git, Linux, Docker |
-| Data processing | Pandas, NumPy, SciPy, Matplotlib, SQLite, MySQL |
-| Testing and performance | pytest, GitHub Actions, CPU benchmarking, ONNX Runtime, failure analysis |
+| Data processing and visualisation | Pandas, NumPy, SciPy, Matplotlib, Plotly, Streamlit, SQLite, MySQL |
+| Testing and performance | pytest, GitHub Actions, CPU benchmarking, frame-time analysis, ONNX Runtime, failure analysis |
 
 ### Experience
 
