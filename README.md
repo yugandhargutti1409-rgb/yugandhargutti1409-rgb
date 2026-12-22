@@ -8,16 +8,23 @@ Open to internship and working student positions in AI and software engineering.
 
 ### Featured projects
 
+**[AutoContext: Automotive AI Context Assistant](https://github.com/yugandhargutti1409-rgb/automotive-ai-context-assistant)** · [Live demo](https://autocontext-assistant.streamlit.app)
+
+A retrieval-augmented assistant for EV and automotive questions. It searches original explainer documents with BM25, MiniLM embeddings in FAISS, or both fused, keeps short in-memory conversations so follow-ups work, cites every answer and declines what its sources do not support.
+
+- **Result:** on a held-out set written before tuning, hybrid retrieval did not beat BM25 (MRR 0.958 vs 0.986, difference not significant). Memory lifted answered follow-ups from 3 of 9 to 8 of 9, and no out-of-scope question was answered. The hosted demo quotes its sources; no language model writes the answers. Not diagnostic software.
+- **Stack:** Python, Sentence Transformers, FAISS, FastAPI, Pydantic, Streamlit, pytest, Docker, GitHub Actions
+
 **[FrameScope: Gaming Performance Analyzer](https://github.com/yugandhargutti1409-rgb/framescope-gaming-performance-analyzer)** · [Live demo](https://framescope-gaming.streamlit.app)
 
 Average FPS hides the hitches players notice. FrameScope imports PresentMon frame-time CSVs, computes FPS, 1% lows and stutter events, compares runs with confidence intervals, and detects stutter with statistical and machine-learning methods.
 
-- **Result:** with settings frozen beforehand, on 120 held-out *synthetic* sessions, a rolling median/MAD detector reached F1 0.932 against 0.694 for an Isolation Forest. It still misses about half of very subtle hitches, and no real game recordings were evaluated. CapFrameX import is provisional until checked against real exports.
+- **Result:** with settings frozen beforehand, on 120 held-out *synthetic* sessions, a rolling median/MAD detector reached F1 0.932 against 0.694 for an Isolation Forest. No real game recordings were evaluated. CapFrameX import is provisional until checked against real exports.
 - **Stack:** Python, pandas, SciPy, scikit-learn, Plotly, Streamlit, pytest, Docker, GitHub Actions
 
-**[Industrial Visual Inspection](https://github.com/yugandhargutti1409-rgb/industrial-visual-inspection)** · [Live demo](https://industrial-visual-inspection.vercel.app)
+**[Industrial Visual Inspection](https://github.com/yugandhargutti1409-rgb/industrial-visual-inspection)** · [Live demo](https://industrial-visual-inspection.vercel.app/#/demo)
 
-Inspection models trained under nominal lighting start rejecting healthy parts when lighting drifts. I built a PatchCore-style anomaly detector with lighting compensation and image-quality gates, served through FastAPI with a React console and an ONNX Runtime backend.
+Healthy parts get rejected when lighting drifts. I built a PatchCore-style anomaly detector with lighting compensation and image-quality gates, served through FastAPI with a React console and an ONNX Runtime backend.
 
 - **Result:** on held-out lighting conditions (MVTec AD screw test split), adaptive compensation cut healthy false rejections by 15 to 33 percentage points, but defect recall also fell, so the research question remains **inconclusive**. This is a research prototype, not a production system.
 - **Stack:** Python, PyTorch, OpenCV, FastAPI, Pydantic, SQLite, React, TypeScript, ONNX Runtime, pytest
